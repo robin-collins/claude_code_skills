@@ -1,0 +1,21 @@
+{
+    "name": "claude_code_skills",
+    "owner": {
+        "name": "Robin Collins",
+        "email": "robin.f.collins@outlook.com"
+    },
+    "metadata": {
+        "description": "Claude code skills",
+        "version": "1.0.0"
+    },
+    "plugins": [{
+        "name": "reporting-skills",
+        "description": "Collection of reporting requirements skills",
+        "source": "./",
+        "strict": false,
+        "skills": [
+            "./changelog",
+            "./report-writing"
+        ]
+    }]
+}
