@@ -8,14 +8,25 @@
         "description": "Claude code skills",
         "version": "1.0.0"
     },
-    "plugins": [{
-        "name": "reporting-skills",
-        "description": "Collection of reporting requirements skills",
-        "source": "./",
-        "strict": false,
-        "skills": [
-            "./changelog",
-            "./report-writing"
-        ]
-    }]
+    "plugins": [
+        {
+            "name": "reporting-skills",
+            "description": "Collection of reporting requirements skills",
+            "source": "./",
+            "strict": false,
+            "skills": [
+                "./changelog",
+                "./report-writing"
+            ]
+        },
+        {
+            "name": "jobseeker-skills",
+            "description": "Collection of Jobseeker cover letter and application writing skillsr",
+            "source": "./",
+            "strict": false,
+            "skills": [
+                "./employment-application"
+            ]
+        }
+    ]
 }
