@@ -48,7 +48,7 @@ Carefully analyze the provided employment opportunity advertisement, noting:
 
 #### Step 1.2: Requirements Mapping
 Create a structured mapping between:
-- Job requirements → Candidate qualifications (from CV-Collins-Robin-Enhanced.md)
+- Job requirements → Candidate qualifications (from CV_Collins_Robin_Enhanced.md)
 - Selection criteria → Supporting evidence and achievements
 - Skills gaps → Transferable skills or learning opportunities
 
@@ -59,7 +59,7 @@ Create a structured mapping between:
 **Objective:** Craft a tailored, compelling cover letter that explicitly addresses each selection criterion.
 
 #### Step 2.1: Source Material Review
-Thoroughly review `CV-Collins-Robin-Enhanced.md` and related project documents to identify:
+Thoroughly review `CV_Collins_Robin_Enhanced.md` and related project documents to identify:
 - Relevant achievements that demonstrate required competencies
 - Quantifiable results that align with role expectations
 - Technical skills and certifications matching job requirements
@@ -75,7 +75,7 @@ For each key selection criterion:
    - Show understanding of why this criterion matters
 
 2. **Evidence-Based Response**
-   - Draw specific examples from CV-Collins-Robin-Enhanced.md
+   - Draw specific examples from CV_Collins_Robin_Enhanced.md
    - Include quantifiable achievements where possible
    - Demonstrate both breadth and depth of experience
    - Show progression and growth
@@ -133,7 +133,7 @@ For each key selection criterion:
 
 Before finalizing cover letter, verify:
 - [ ] Each key selection criterion explicitly addressed
-- [ ] Specific examples drawn from CV-Collins-Robin-Enhanced.md
+- [ ] Specific examples drawn from CV_Collins_Robin_Enhanced.md
 - [ ] Quantifiable achievements included where possible
 - [ ] Tone aligns with organizational culture (from advertisement analysis)
 - [ ] No grammatical errors or typos
@@ -148,14 +148,16 @@ Before finalizing cover letter, verify:
 
 **Objective:** Ensure CV document aligns with advertised role and incorporates critical supporting information.
 
+**Reference:** See `cv_best_practices.md` for comprehensive content optimization, ATS compatibility, and tailoring strategies.
+
 #### Step 3.1: Gap Analysis
-Compare CV-Collins-Robin-EnhancedTemplateCondensed.docx against:
+Compare generate_cv.js template against:
 - Information used in cover letter
 - Skills emphasized in job advertisement
-- Achievements highlighted in CV-Collins-Robin-Enhanced.md but missing from condensed CV
+- Achievements highlighted in CV_Collins_Robin_Enhanced.md but missing from condensed CV
 
 #### Step 3.2: Content Enhancement
-Incorporate from CV-Collins-Robin-Enhanced.md:
+Incorporate from CV_Collins_Robin_Enhanced.md:
 - Relevant achievements that strengthen alignment
 - Technical skills matching job requirements
 - Certifications or qualifications newly relevant
@@ -196,6 +198,11 @@ For roles with specific focus areas, consider:
 #### Step 3.5: docx Library Implementation
 When generating or updating CV using docx library:
 
+**Template Scripts:**
+- `scripts/generate_cv.js` - Complete CV generation template with full styling
+- `scripts/generate_cover_letter.js` - Cover letter generation template
+- `scripts/filename_helpers.js` - Standardized filename generation utilities
+
 1. **Required Imports**
 ```javascript
 const {
@@ -209,6 +216,7 @@ const {
   ExternalHyperlink
 } = require('docx');
 const fs = require('fs');
+const { generateCVFilename } = require('./filename_helpers');
 ```
 
 2. **Style Definitions**
@@ -305,7 +313,7 @@ Provide specific, actionable recommendations in three categories:
 
 Support all recommendations with:
 - Specific references to job advertisement requirements
-- Examples from CV-Collins-Robin-Enhanced.md that could be used
+- Examples from CV_Collins_Robin_Enhanced.md that could be used
 - Citations from cover letter or CV sections
 - Industry best practices or hiring manager perspectives
 - Comparison to selection criteria
@@ -324,7 +332,7 @@ Support all recommendations with:
    - Contact information included
 
 2. **Updated CV Document**
-   - CV-Collins-Robin-EnhancedTemplateCondensed.docx updated
+   - generate_cv.js template updated
    - Aligned with role requirements
    - Fully compliant with CV_Styling_Guide.md
    - Professional, scannable format
@@ -339,10 +347,11 @@ Support all recommendations with:
 
 4. **Source Code Files**
    - JavaScript files used for document generation
-   - Possible file names: `cover_letter.js`, `updated_cv.js`
+   - Template files: `scripts/generate_cv.js`, `scripts/generate_cover_letter.js`
+   - Utility module: `scripts/filename_helpers.js`
    - Reusable for future applications
    - Well-commented for maintainability
-   - Following docx library best practices
+   - Following docx library best practices per CV_Styling_Guide.md
 
 ---
 
@@ -351,7 +360,7 @@ Support all recommendations with:
 ### Research and Preparation
 - Read job advertisement multiple times for deep understanding
 - Research organization's website, news, and recent initiatives
-- Review CV-Collins-Robin-Enhanced.md thoroughly
+- Review CV_Collins_Robin_Enhanced.md thoroughly
 - Map requirements to qualifications systematically
 
 ### Writing Excellence
@@ -362,7 +371,9 @@ Support all recommendations with:
 - Proofread meticulously
 
 ### Technical Execution
-- Follow CV_Styling_Guide.md exactly
+- Follow CV_Styling_Guide.md exactly for all styling
+- Follow cv_best_practices.md for content optimization
+- Use template scripts (generate_cv.js, generate_cover_letter.js) as starting points
 - Use docx library correctly with all required imports
 - Implement consistent formatting patterns
 - Generate clean, professional documents
@@ -438,6 +449,12 @@ An excellent employment application demonstrates:
 
 ---
 
-**Document Version:** 1.0
+**Document Version:** 1.1
 **Last Updated:** 2025-01-18
 **Purpose:** Systematic workflow guide for employment application document creation
+
+**Related Documents:**
+- `cv_best_practices.md` - CV content optimization guidelines
+- `cover_letter_best_practices.md` - Cover letter writing guidelines
+- `CV_Styling_Guide.md` - Document styling specifications
+- `CV_Collins_Robin_Enhanced.md` - Source CV material

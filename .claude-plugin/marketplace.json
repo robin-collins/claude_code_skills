@@ -21,7 +21,7 @@
         },
         {
             "name": "jobseeker-skills",
-            "description": "Collection of Jobseeker cover letter and application writing skillsr",
+            "description": "Employment application toolkit for creating tailored cover letters and CVs/resumes with professional docx document generation",
             "source": "./",
             "strict": false,
             "skills": [

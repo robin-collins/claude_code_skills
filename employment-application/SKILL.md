@@ -10,6 +10,7 @@ description: Analyze employment opportunities and create compelling, tailored co
 This skill provides a comprehensive, systematic approach to analyzing employment opportunities and creating compelling application documents (cover letters and CVs/resumes). The skill guides through advertisement analysis, selection criteria mapping, tailored document creation with specific styling requirements, and detailed evaluation with actionable recommendations.
 
 The skill is designed for creating high-impact professional applications that:
+
 - Explicitly address each key selection criterion
 - Draw evidence from detailed CV source material
 - Follow professional document styling standards
@@ -18,6 +19,7 @@ The skill is designed for creating high-impact professional applications that:
 ## When to Use This Skill
 
 Invoke this skill when users:
+
 - Request help analyzing a job advertisement or employment opportunity
 - Want to create a cover letter for a specific position
 - Need to tailor their CV/resume to a particular role
@@ -65,12 +67,13 @@ Carefully examine the employment opportunity advertisement to identify:
 #### Step 2: Map Requirements to Candidate Qualifications
 
 Create systematic mapping between:
+
 - Job requirements → Candidate experience and skills
 - Selection criteria → Supporting evidence and achievements
 - Required competencies → Demonstrated capabilities
 - Skills gaps → Transferable skills or learning readiness
 
-**Source material:** Reference the detailed CV file (typically `CV-Collins-Robin-Enhanced.md` or similar) to identify relevant achievements, technical skills, certifications, and experience.
+**Source material:** Reference the detailed CV file `references/CV_Collins_Robin_Enhanced.md` to identify relevant achievements, technical skills, certifications, and experience.
 
 ---
 
@@ -81,6 +84,7 @@ Create systematic mapping between:
 #### Step 1: Review Source Material Thoroughly
 
 Examine the detailed CV file to identify:
+
 - Relevant achievements demonstrating required competencies
 - Quantifiable results aligning with role expectations
 - Technical skills and certifications matching requirements
@@ -92,6 +96,7 @@ Examine the detailed CV file to identify:
 For every key selection criterion identified in Phase 1:
 
 **Pattern to follow:**
+
 1. **Acknowledge the criterion** - Reference it directly using similar language
 2. **Provide specific evidence** - Draw concrete examples from CV with quantifiable achievements
 3. **Connect to value** - Explain how this experience translates to contributions in the new role
@@ -102,12 +107,14 @@ For every key selection criterion identified in Phase 1:
 #### Step 3: Structure the Cover Letter
 
 **Opening Paragraph:**
+
 - Position title being applied for
 - Brief value proposition (2-3 sentences highlighting key fit)
 - Genuine enthusiasm for the opportunity
 - How you learned about the position (if relevant)
 
 **Body Paragraphs (2-4 paragraphs):**
+
 - Each paragraph addresses 1-2 key selection criteria
 - Lead with the criterion/requirement
 - Provide specific evidence with quantifiable results
@@ -115,6 +122,7 @@ For every key selection criterion identified in Phase 1:
 - Connect past achievements to future contributions
 
 **Closing Paragraph:**
+
 - Reiterate 2-3 key strengths alignment
 - Express authentic interest in role and organization
 - Request for interview or further discussion
@@ -142,12 +150,14 @@ For every key selection criterion identified in Phase 1:
 #### Step 1: Identify Content Enhancements
 
 Compare current CV against:
+
 - Information referenced in cover letter
 - Skills emphasized in job advertisement
 - Achievements from detailed CV source that strengthen alignment
 - Keywords and terminology from advertisement
 
 Incorporate relevant content:
+
 - Achievements demonstrating required competencies
 - Technical skills matching job requirements
 - Certifications newly relevant to this role
@@ -158,6 +168,7 @@ Incorporate relevant content:
 **CRITICAL:** All CV documents MUST conform to `CV_Styling_Guide.md` specifications.
 
 **Required styling elements:**
+
 - **Font:** Calibri throughout entire document
 - **Brand color:** #11217B (professional navy blue) for name, headings, job/project titles
 - **Name:** 33pt, bold, brand blue, left-aligned
@@ -173,6 +184,7 @@ Incorporate relevant content:
 When creating or updating CV documents programmatically:
 
 **Required imports:**
+
 ```javascript
 const {
   Document,
@@ -182,12 +194,13 @@ const {
   AlignmentType,
   LevelFormat,
   BorderStyle,
-  ExternalHyperlink
-} = require('docx');
-const fs = require('fs');
+  ExternalHyperlink,
+} = require("docx");
+const fs = require("fs");
 ```
 
 **Critical implementation notes:**
+
 - Define all paragraph styles (Name, ContactInfo, SectionHeading, JobTitle, Body)
 - SectionHeading style MUST include bottom border: `border: { bottom: { color: "11217B", style: BorderStyle.SINGLE, size: 18 } }`
 - Use ExternalHyperlink for email (`mailto:`) and web links
@@ -197,16 +210,30 @@ const fs = require('fs');
 
 **Reference:** See `references/CV_Styling_Guide.md` for complete specifications, code examples, and formatting patterns
 
-#### Step 4: Template Script
+#### Step 4: Document Generation Scripts
 
-A cover letter generation template is provided in `scripts/generate_cover_letter.js` demonstrating:
+Template scripts are provided in the `scripts/` directory for document generation:
+
+**`scripts/generate_cover_letter.js`** - Cover letter template demonstrating:
 - Proper docx library usage
-- Required imports and configuration
-- Style definitions
-- Document structure
-- Content organization
+- Professional paragraph styles
+- Content section organization
+- Standardized output filename generation
 
-Adapt this template for CV generation following the detailed patterns in `CV_Styling_Guide.md`.
+**`scripts/generate_cv.js`** - CV template demonstrating:
+- Full CV_Styling_Guide.md compliance
+- Brand color and typography implementation
+- Section heading with bottom borders
+- Structured job/project title formatting
+- Bullet list configuration with proper indentation
+- Clickable hyperlinks for contact information
+
+**`scripts/filename_helpers.js`** - Shared utilities providing:
+- `generateCVFilename()` - Creates standardized CV filenames
+- `generateCoverLetterFilename()` - Creates standardized cover letter filenames
+- Filename format: `CV_Surname_Firstname-Job_Title-Company_Name.docx`
+
+**Reference:** See `references/cv_best_practices.md` for comprehensive CV content and optimization guidelines.
 
 ---
 
@@ -217,6 +244,7 @@ Adapt this template for CV generation following the detailed patterns in `CV_Sty
 #### Cover Letter Evaluation
 
 **Strengths Assessment:**
+
 - How comprehensively each selection criterion is addressed
 - Quality and relevance of supporting evidence
 - Clarity and persuasiveness of value proposition
@@ -224,6 +252,7 @@ Adapt this template for CV generation following the detailed patterns in `CV_Sty
 - Professional tone and presentation
 
 **Gap Identification:**
+
 - Selection criteria not fully addressed
 - Weak or generic evidence provided
 - Missing quantifiable achievements
@@ -231,6 +260,7 @@ Adapt this template for CV generation following the detailed patterns in `CV_Sty
 - Areas where transferable skills could be better articulated
 
 **Competitive Positioning:**
+
 - What makes this application distinctive
 - Unique qualifications highlighted
 - Demonstration of organizational understanding
@@ -239,6 +269,7 @@ Adapt this template for CV generation following the detailed patterns in `CV_Sty
 #### CV/Resume Evaluation
 
 **Content Effectiveness:**
+
 - Relevance of featured experience to target role
 - Strength of achievement descriptions
 - Appropriate emphasis on key skills
@@ -246,6 +277,7 @@ Adapt this template for CV generation following the detailed patterns in `CV_Sty
 - ATS (Applicant Tracking System) optimization
 
 **Formatting Compliance:**
+
 - Adherence to CV_Styling_Guide.md specifications
 - Professional appearance and readability
 - Consistent styling throughout
@@ -257,23 +289,27 @@ Adapt this template for CV generation following the detailed patterns in `CV_Sty
 Provide specific, actionable recommendations in three priority tiers:
 
 **High Priority (Must Address):**
+
 - Critical gaps in selection criteria coverage
 - Major formatting inconsistencies with style guide
 - Weak or missing evidence for key requirements
 - Tone or language issues
 
 **Medium Priority (Should Address):**
+
 - Opportunities to strengthen evidence
 - Additional relevant achievements to incorporate
 - Minor formatting improvements
 - Enhanced quantification of results
 
 **Low Priority (Nice to Have):**
+
 - Optional enhancements for differentiation
 - Additional context or detail
 - Stylistic refinements
 
 Support all recommendations with:
+
 - Specific references to job advertisement
 - Examples from CV source material
 - Citations from cover letter or CV sections
@@ -319,11 +355,19 @@ At the conclusion of the workflow, provide:
 
 **cover_letter_best_practices.md** - Comprehensive guide to cover letter structure, tone, language, quantification, selection criteria addressing, and customization checklists.
 
+**cv_best_practices.md** - Comprehensive guide to CV content optimization, ATS compatibility, achievement quantification, skills presentation, and tailoring strategies.
+
 **CV_Styling_Guide.md** - Complete CV styling specifications including color palette, typography standards, required imports, style definitions, content formatting patterns, code examples, and validation checklist. This document is MANDATORY reference for all CV generation.
+
+**CV_Collins_Robin_Enhanced.md** - Detailed source CV containing comprehensive experience, achievements, technical skills, and certifications. Use this as the primary source material for tailoring applications.
 
 ### scripts/
 
 **generate_cover_letter.js** - Template script demonstrating professional cover letter generation using docx library with proper formatting, structure, and best practices.
+
+**generate_cv.js** - Template script demonstrating professional CV generation with full CV_Styling_Guide.md compliance, structured formatting, and docx library best practices.
+
+**filename_helpers.js** - Shared utility module providing standardized filename generation functions for consistent document naming across cover letters and CVs.
 
 ---
 

@@ -12,8 +12,7 @@
 const { Document, Packer, Paragraph, TextRun, AlignmentType } = require('docx');
 const fs = require('fs');
 
-// Configuration
-const OUTPUT_FILE = 'Collins_Robin_Cover_Letter.docx';
+// Applicant Information
 const APPLICANT_NAME = 'Robin Collins';
 const APPLICANT_EMAIL = 'robin.f.collins@outlook.com';
 const APPLICANT_PHONE = '0475 795 732';
@@ -22,6 +21,9 @@ const APPLICANT_PHONE = '0475 795 732';
 const POSITION_TITLE = '[Position Title]';
 const COMPANY_NAME = '[Company Name]';
 const HIRING_MANAGER = '[Hiring Manager Name or "Hiring Manager"]';
+
+const { generateCoverLetterFilename } = require('./filename_helpers');
+const OUTPUT_FILE = generateCoverLetterFilename(APPLICANT_NAME, POSITION_TITLE, COMPANY_NAME);
 const DATE = new Date().toLocaleDateString('en-AU', { year: 'numeric', month: 'long', day: 'numeric' });
 
 /**
