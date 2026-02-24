@@ -20,7 +20,7 @@
 
 * **Data Collection & Reporting:** Collection and analysis of IT operations data, contributing to reporting on IT service performance, user satisfaction, and system health. Compiling data for high-quality reports and presentations using databases and spreadsheets with demonstrated proficiency in Microsoft Excel and SQL.
 
-* **Backup, Recovery & Business Continuity:** Overseeing and conducting backup and recovery tasks, implementing robust disaster recovery solutions. Experience with backup management, patching, and ensuring business continuity through comprehensive data protection strategies.
+* **Backup, Recovery & Business Continuity:** Overseeing and conducting backup and recovery tasks, implementing robust disaster recovery solutions using enterprise platforms including Veeam and Acronis. Experience with backup management, patching, and ensuring business continuity through comprehensive data protection strategies.
 
 * **Continuous Improvement & Accountability:** Reviewing and assessing IT policies/procedures, staying current with industry standards and best practices, gathering staff feedback for service quality enhancements. Taking ownership of tasks, delivering high-quality work, and following policies/procedures. Proactive attitude with ability to take initiative and drive tasks forward autonomously.
 
@@ -72,7 +72,7 @@
 
 * **Networking & Security:** TCP/IP, DNS, DHCP, VPN, Firewalls (including Palo Alto), VLANs, Split-Horizon DNS, routing and switching. IDS/IPS, malware analysis/remediation, MFA, IAM. Secure remote access solutions and VPN configuration.
 
-* **UCaaS & Telephony:** 3CX PBX (installation, configuration, and administration), VoIP/SIP troubleshooting, call quality analysis using Wireshark and network diagnostic tools, QoS configuration for voice traffic.
+* **UCaaS & Telephony:** 3CX PBX (full lifecycle: installation, setup, configuration, and ongoing administration), VoIP/SIP troubleshooting, call quality analysis using Wireshark and network diagnostic tools, QoS configuration for voice traffic.
 
 * **Security Tools & Frameworks:** Microsoft Defender (endpoint monitoring, alert response, critical updates), endpoint security (antivirus, encryption, compliance checks). Knowledge of cybersecurity frameworks including Essential 8, NIST, and Cybersecurity Capability Maturity Model (C2M2). Security assessments, vulnerability scanning, and security audits. Continuous security monitoring activities.
 
@@ -94,7 +94,7 @@
 
 * **Compliance, Governance & Tools:** ITIL, COBIT, PCEHR, MyHR compliance, GDPR, HIPAA, PCI-DSS principles, Microsoft Office Suite (Excel proficiency), Atlassian Suite (JIRA, Confluence, Bitbucket administration), Trello. IT governance and budget planning.
 
-* **Additional Technical Capabilities:** Network printer troubleshooting, Ethernet and Wi-Fi connectivity support, backup and recovery solutions, patch management, remote support tools, ticketing systems. Edge computing, blockchain technology fundamentals, Robotic Process Automation (RPA), Business Intelligence (BI) tools, Agile and Scrum methodologies.
+* **Additional Technical Capabilities:** Network printer troubleshooting, Ethernet and Wi-Fi connectivity support, backup and recovery solutions (Veeam, Acronis), patch management, remote support tools, ticketing systems. Edge computing, blockchain technology fundamentals, Robotic Process Automation (RPA), Business Intelligence (BI) tools, Agile and Scrum methodologies.
 
 # **PROFESSIONAL EXPERIENCE**
 

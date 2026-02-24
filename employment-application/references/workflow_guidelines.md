@@ -320,6 +320,51 @@ Support all recommendations with:
 
 ---
 
+### Phase 5: Application Tracker Update
+
+**Objective:** Record the completed application in the centralized CSV tracker.
+
+#### Step 5.1: Update `applications.csv`
+
+After both CV and Cover Letter `.docx` files have been generated successfully, append a new entry to the `applications.csv` file in the project root directory.
+
+**CSV columns:** `Company Name`, `Job Title`, `Date Created`
+
+**Rules:**
+- Use the **current date** in `YYYY-MM-DD` format for the `Date Created` field
+- Use the company/employer name and job title as they appear in the job advertisement
+- If a value contains commas, wrap it in double quotes
+- This step is **mandatory** for every application
+
+**Implementation:**
+```javascript
+const fs = require("fs");
+const path = require("path");
+
+const csvPath = path.join(process.cwd(), "applications.csv");
+const companyName = "Company Name";
+const jobTitle = "Job Title";
+const dateCreated = new Date().toISOString().split("T")[0];
+
+// Create CSV with header if it doesn't exist
+if (!fs.existsSync(csvPath)) {
+  fs.writeFileSync(csvPath, "Company Name,Job Title,Date Created\n");
+}
+
+const newRow = `${companyName},${jobTitle},${dateCreated}\n`;
+fs.appendFileSync(csvPath, newRow);
+```
+
+#### Step 5.2: Verification
+
+After appending, verify:
+- [ ] New row appears in `applications.csv`
+- [ ] Company name and job title are correct
+- [ ] Date is in `YYYY-MM-DD` format
+- [ ] CSV file is well-formed (no broken rows or missing commas)
+
+---
+
 ## Output Deliverables
 
 ### Required Outputs
@@ -352,6 +397,11 @@ Support all recommendations with:
    - Reusable for future applications
    - Well-commented for maintainability
    - Following docx library best practices per CV_Styling_Guide.md
+
+5. **Application Tracker Update**
+   - New row appended to `applications.csv` in project root
+   - Company name, job title, and current date recorded
+   - CSV file verified as well-formed
 
 ---
 

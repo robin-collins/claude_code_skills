@@ -345,6 +345,55 @@ At the conclusion of the workflow, provide:
    - Following docx library best practices
    - Typically: `cover_letter.js`, `updated_cv.js` or similar
 
+5. **Application Tracker Update**
+   - Append a new row to the `applications.csv` file in the project root
+   - See Phase 5 below for details
+
+---
+
+### Phase 5: Application Tracker Update
+
+**Objective:** Record every completed application in the centralized CSV tracker so all job applications are cataloged in one place.
+
+#### Step 1: Append to `applications.csv`
+
+After both the CV and Cover Letter `.docx` files have been successfully generated, append a new row to the `applications.csv` file located in the **project root directory** (the same directory that contains the application subfolders).
+
+**CSV format:**
+
+```
+Company Name,Job Title,Date Created
+```
+
+- **Company Name:** The organization/employer name as it appears in the job advertisement
+- **Job Title:** The position title as it appears in the job advertisement
+- **Date Created:** The current date in `YYYY-MM-DD` format (i.e., the date the application documents were generated)
+
+#### Step 2: Implementation
+
+Use Node.js `fs.appendFileSync` or equivalent to add the new row:
+
+```javascript
+const fs = require("fs");
+const path = require("path");
+
+// After generating CV and Cover Letter .docx files:
+const csvPath = path.join(process.cwd(), "applications.csv");
+const companyName = "Company Name Here";
+const jobTitle = "Job Title Here";
+const dateCreated = new Date().toISOString().split("T")[0]; // YYYY-MM-DD
+
+const newRow = `${companyName},${jobTitle},${dateCreated}\n`;
+fs.appendFileSync(csvPath, newRow);
+```
+
+**Important notes:**
+
+- If a company name or job title contains commas, wrap the value in double quotes (e.g., `"Company, Inc."`)
+- Always use the **current date** for new applications, not the file modification date
+- This step is **mandatory** -- every application must be tracked in the CSV
+- Verify the CSV file exists before appending; if it does not exist, create it with the header row first
+
 ---
 
 ## Resources
@@ -405,9 +454,21 @@ Refer to bundled references for comprehensive guidelines on each phase of the ap
 
 When generating document scripts (cover_letter.js, cv.js), the Write tool has output token limits that can cause failures on large files. To avoid this:
 
-- **Write CV scripts in multiple smaller chunks** rather than a single large Write call
-- Start by writing the file skeleton (imports, config, styles, numbering, helper functions, and an empty main generation function)
-- Then use Edit calls to populate each content section (PROFILE, CORE_COMPETENCIES, TECHNICAL_SKILLS, EXPERIENCE, KEY_PROJECTS, KEY_STRENGTHS) individually
-- Cover letter scripts are typically small enough for a single Write call
-- CV scripts almost always require chunked writes due to their size
+**ALL scripts — cover letter and CV — must be written in chunks. Never write either in a single large Write call.**
+
+**Cover Letter chunking strategy (3 writes):**
+1. **Chunk 1 — File skeleton:** imports, constants (brand color, applicant info, job config, output filename, date), empty content arrays (`SELECTION_CRITERIA = []`, `ADDITIONAL_CAPABILITIES = []`), and empty string constants (`OPENING_PARAGRAPH = ''`, `CLOSING_PARAGRAPH = ''`)
+2. **Chunk 2 — Content population:** Use Edit to fill in `OPENING_PARAGRAPH`, `SELECTION_CRITERIA`, `ADDITIONAL_CAPABILITIES`, and `CLOSING_PARAGRAPH` with the tailored job-specific text
+3. **Chunk 3 — Document generation function + main():** Use Edit to append the `styles` object, `generateCoverLetter()` function, `main()` function, and `module.exports`
+
+**CV chunking strategy (skeleton + per-section Edits):**
+1. **Write — File skeleton:** imports, constants, style definitions, numbering config, helper functions, and an empty `generateCV()` function body
+2. **Edit — PROFILE section:** populate the profile string constant
+3. **Edit — CORE_COMPETENCIES section:** populate the competencies array
+4. **Edit — TECHNICAL_SKILLS section:** populate the skills array
+5. **Edit — EXPERIENCE section:** populate the experience array
+6. **Edit — KEY_PROJECTS section:** populate the projects array
+7. **Edit — KEY_STRENGTHS section:** populate the strengths array (if present)
+8. **Edit — generateCV() body:** fill in the document assembly logic and Packer output
+
 - When delegating to sub-agents, instruct them to write in chunks as well
