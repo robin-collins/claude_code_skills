@@ -72,6 +72,8 @@
 
 * **Networking & Security:** TCP/IP, DNS, DHCP, VPN, Firewalls (including Palo Alto), VLANs, Split-Horizon DNS, routing and switching. IDS/IPS, malware analysis/remediation, MFA, IAM. Secure remote access solutions and VPN configuration.
 
+* **UCaaS & Telephony:** 3CX PBX (installation, configuration, and administration), VoIP/SIP troubleshooting, call quality analysis using Wireshark and network diagnostic tools, QoS configuration for voice traffic.
+
 * **Security Tools & Frameworks:** Microsoft Defender (endpoint monitoring, alert response, critical updates), endpoint security (antivirus, encryption, compliance checks). Knowledge of cybersecurity frameworks including Essential 8, NIST, and Cybersecurity Capability Maturity Model (C2M2). Security assessments, vulnerability scanning, and security audits. Continuous security monitoring activities.
 
 * **Mobile Device Management:** Apple Device Management, MDM platform configuration, device enrollment, policy enforcement, application deployment, security compliance management.

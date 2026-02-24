@@ -396,3 +396,18 @@ Detailed systematic workflows are available in `references/workflow_guidelines.m
 - **Be authentic** - Genuine enthusiasm and cultural alignment
 
 Refer to bundled references for comprehensive guidelines on each phase of the application development process.
+
+---
+
+## Important Implementation Notes
+
+### Output Token Limits
+
+When generating document scripts (cover_letter.js, cv.js), the Write tool has output token limits that can cause failures on large files. To avoid this:
+
+- **Write CV scripts in multiple smaller chunks** rather than a single large Write call
+- Start by writing the file skeleton (imports, config, styles, numbering, helper functions, and an empty main generation function)
+- Then use Edit calls to populate each content section (PROFILE, CORE_COMPETENCIES, TECHNICAL_SKILLS, EXPERIENCE, KEY_PROJECTS, KEY_STRENGTHS) individually
+- Cover letter scripts are typically small enough for a single Write call
+- CV scripts almost always require chunked writes due to their size
+- When delegating to sub-agents, instruct them to write in chunks as well
