@@ -362,11 +362,12 @@ After both the CV and Cover Letter `.docx` files have been successfully generate
 **CSV format:**
 
 ```
-Company Name,Job Title,Date Created
+Company Name,Job Title,Location,Date Created
 ```
 
 - **Company Name:** The organization/employer name as it appears in the job advertisement
 - **Job Title:** The position title as it appears in the job advertisement
+- **Location:** The job location as specified in the advertisement (e.g., city/state, remote, hybrid). Use the location details supplied in the job listing.
 - **Date Created:** The current date in `YYYY-MM-DD` format (i.e., the date the application documents were generated)
 
 #### Step 2: Implementation
@@ -381,15 +382,16 @@ const path = require("path");
 const csvPath = path.join(process.cwd(), "applications.csv");
 const companyName = "Company Name Here";
 const jobTitle = "Job Title Here";
+const location = "Location Here";
 const dateCreated = new Date().toISOString().split("T")[0]; // YYYY-MM-DD
 
-const newRow = `${companyName},${jobTitle},${dateCreated}\n`;
+const newRow = `${companyName},${jobTitle},${location},${dateCreated}\n`;
 fs.appendFileSync(csvPath, newRow);
 ```
 
 **Important notes:**
 
-- If a company name or job title contains commas, wrap the value in double quotes (e.g., `"Company, Inc."`)
+- If a company name, job title, or location contains commas, wrap the value in double quotes (e.g., `"Company, Inc."`, `"Sydney, NSW"`)
 - Always use the **current date** for new applications, not the file modification date
 - This step is **mandatory** -- every application must be tracked in the CSV
 - Verify the CSV file exists before appending; if it does not exist, create it with the header row first
